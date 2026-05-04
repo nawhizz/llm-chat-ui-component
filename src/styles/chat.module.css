@@ -1,0 +1,217 @@
+/* chat.module.css - 채팅 UI 컴포넌트 레이아웃 스타일 */
+
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--chat-bg);
+  color: var(--chat-fg);
+  position: relative;
+}
+
+.messageList {
+  flex: 1;
+  overflow-y: auto;
+  padding: clamp(16px, 4vw, 32px);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.userMessage {
+  align-self: flex-end;
+  max-width: 75%;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--chat-user-bg);
+  color: var(--chat-user-fg);
+  word-break: break-word;
+}
+
+.assistantMessage {
+  align-self: flex-start;
+  max-width: 100%;
+  color: var(--chat-fg);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.chatInput {
+  background: var(--chat-input-bg);
+  border-top: 1px solid var(--chat-border);
+  padding: 12px clamp(16px, 4vw, 32px);
+}
+
+/* fixed 모드: 화면 하단에 고정 */
+.chatInputFixed {
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+}
+
+/* inline 모드: normal flow */
+.chatInputInline {
+  position: static;
+}
+
+.chatInputInner {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  border: 1px solid var(--chat-border);
+  border-radius: var(--chat-radius);
+  background: var(--chat-input-bg);
+  padding: 8px 12px;
+}
+
+.chatInputTextarea {
+  flex: 1;
+  resize: none;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--chat-input-fg);
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+  min-height: 24px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.chatInputButtons {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.chatInputAttach,
+.chatInputSend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.chatInputAttach {
+  background: transparent;
+  color: var(--chat-fg);
+}
+
+.chatInputAttach:hover:not(:disabled) {
+  background: var(--chat-border);
+}
+
+.chatInputSend {
+  background: var(--chat-accent);
+  color: #ffffff;
+}
+
+.chatInputSend:hover:not(:disabled) {
+  opacity: 0.85;
+}
+
+.chatInputAttach:disabled,
+.chatInputSend:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.scrollToBottomButton {
+  position: absolute;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--chat-border);
+  border-radius: 50%;
+  background: var(--chat-bg);
+  color: var(--chat-fg);
+  font-size: 1.2rem;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  transition: opacity 0.15s;
+}
+
+.scrollToBottomButton:hover {
+  opacity: 0.8;
+}
+
+.codeBlock {
+  border: 1px solid var(--chat-border);
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 8px 0;
+  background: var(--chat-code-bg);
+}
+
+.codeBlockHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  background: var(--chat-border);
+  font-size: 0.75rem;
+}
+
+.codeBlockLang {
+  color: var(--chat-fg);
+  opacity: 0.7;
+  font-family: monospace;
+}
+
+.copyButton {
+  border: none;
+  background: transparent;
+  color: var(--chat-fg);
+  cursor: pointer;
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 4px;
+  opacity: 0.7;
+  transition: opacity 0.15s;
+}
+
+.copyButton:hover {
+  opacity: 1;
+}
+
+.codeBlockHighlighted {
+  overflow-x: auto;
+}
+
+.codeBlockHighlighted pre {
+  margin: 0;
+  padding: 12px 16px;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.codeBlockPre {
+  margin: 0;
+  padding: 12px 16px;
+  overflow-x: auto;
+  background: var(--chat-code-bg);
+  color: var(--chat-code-fg);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.codeBlockPre code {
+  font-family: 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+  white-space: pre;
+}
+
+.attachment {
+}

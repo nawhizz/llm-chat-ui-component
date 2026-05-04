@@ -1,0 +1,27 @@
+{
+  "name": "nextjs-app-example",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "jest --passWithNoTests"
+  },
+  "dependencies": {
+    "@your-org/claude-chat": "file:../..",
+    "next": "^15.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.8.0",
+    "@jest/globals": "^29.0.0",
+    "jest": "^29.0.0",
+    "jest-environment-node": "^29.0.0",
+    "ts-jest": "^29.0.0"
+  }
+}
